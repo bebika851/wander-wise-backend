@@ -6,7 +6,7 @@ import NotFoundError from "../errors/not-found.js";
 import Trip from "../models/trip.js";
 import User from "../models/user.js";
 
-import sendMail from "../utils/sendmail.js";
+import sendMail from "../utils/sendMail.js";
 import cloudinary from "../config/cloudinary.js";
 
 // ─────────────────────────────────────────
