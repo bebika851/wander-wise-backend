@@ -1,0 +1,95 @@
+/how to convert js to multithreading if its single threaded
+//js is by default sycnchrounous cuz it uses interpreter
+//odm,orm ?? diff when to use
+
+// a thread is simply path of execution where our program execute instructions.
+
+// a single thread js environment means excution happens on one main thread.
+
+//node js uses js, v8 engine, event lop, node js apis, os
+//node  js can handle asychronous op
+
+//js code executes synchronously by default, while asynchrounous behaviour is provided
+//through runtime environemnt and mechanism such as even loop, web apis/node apis, and promises.
+
+//making js multithreaded we use some mechanism
+//we can use web workers in browser
+//  the workerr runs js seperately from the ui main thread.
+//useful for cpu-heavy work so ui do not freeze.
+
+//node js provides worker_threads.
+//we can create a worker.
+//generally worker threads is used for cpu-intensive operations, not ordinary queries.
+
+//multiple threads can execute concurrently.
+//concurrency- multiple tasks are in progress and the system switches/coordinates between them.
+
+//parallelism means tasks executing at the same time on diff cpu threads.
+
+//ODM- object relational mapping
+
+//used mainly with relational databases such as postgreSQL, mysql, sqlserver, sqlite
+//the db uses tables, rows, columns, relationships
+//orm lets us work with these db records using programming language  objects/models instead of writng sql for everything.
+//eg--prisma, sequelize, typeorm, hibernate
+
+//ODM - object- dovument mapping
+
+//primariliy associated with document databases, especially mongodb
+//mongoose  is an odm
+
+
+>The Node.js event loop is the mechanism that coordinates asynchronous operations and schedules their callbacks/continuations 
+to run when they are ready, allowing Node.js to handle many I/O operations without blocking the main JavaScript thread.
+
+> Event Loop = Node's system for managing asynchronous work and deciding when ready callbacks get to run.
+
+>copy (duplication) in JS
+. shallow copy                             . deep copy
+ (address copy hudaina only value copy)     (value + address copy)
+
+ const car = {
+    name : "porsche",
+    model: 911,
+    color: "pink"
+ }
+
+ const car2 = car // deep copy
+ const car3 = {...car} // spread operator shallow copy
+
+ console.log(car.model) // porsche
+ 
+ car2.name = "BMW"
+ console.log(car.name) // BMW because we have done deep copy in car2 so the variable value will be replaced and new value will be 
+ in same variable address .
+
+ car3.color = "black" 
+ console.log(car.color) // pink  cuz it do not overwrite in the same address of car it creates new location as car3 is using spread
+ operator.
+
+
+❌ const car2 = car = deep copy
+✅ const car2 = car = reference assignment
+✅ {...car} = shallow copy
+✅ structuredClone(car) = deep copy
+
+
+
+Think of JavaScript data like boxes.
+
+Destructuring → 📦 "Take things OUT of the box."
+Spread ... → 📤 "Open the box and spread everything OUT."
+Rest ... → 🧺 "Collect everything that's LEFT into a new box."
+
+ > Spread operator - shallow copy , syntax = {...Object name}
+
+
+
+ > Rest operator - deep copy, syntax = const{...new obj name}
+
+ handlers === routes
+ services === controllers
+
+
+
+ 
